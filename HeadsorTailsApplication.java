@@ -1,7 +1,11 @@
+import java.util.Scanner;
+
 class HeadsorTailsApplication{
-    
+    private String user_name = "Player_1";
+
     private void run(final int N){
 	int h = 0, t = 0;
+	this.user_name = WhoAreYou();
 	
 	System.out.println("Tossing a coin...");
 	for(int i = 0; i < N; i++){
@@ -19,12 +23,24 @@ class HeadsorTailsApplication{
 	
 	System.out.println("Heads: " + h + ", Tails: " + t);
 	if (h >= t) {
-	    System.out.println("You won!");
+	    System.out.println(user_name + " won!");
 	}
 	else {
-	    System.out.println("You lost!");	    
+	    System.out.println(user_name + " lost!");	    
 	}
     }
+
+    
+    private String WhoAreYou(){
+	Scanner sc = new Scanner(System.in);
+	String name = new String();
+
+	System.out.println("Who are you?");
+	name = sc.next();
+	System.out.println("Hello, " + name + "!");
+	return name;
+	}
+    
 
     public static void main(String[] args){
 	new HeadsorTailsApplication().run(3);
